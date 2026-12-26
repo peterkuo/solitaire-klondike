@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-theme="pine" data-suits="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#2e4d3f">
+  <meta name="description" content="Klondike Solitaire — ad-free classic solitaire with Draw 1 &amp; Draw 3, guaranteed solvable deals, unlimited undo, and smooth tap-to-move.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Klondike Solitaire">
+  <meta property="og:description" content="Ad-free classic Klondike Solitaire with Draw 1 &amp; Draw 3, guaranteed solvable deals, unlimited undo, and smooth tap-to-move.">
+  <title>Klondike Solitaire</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./cards.js"></script>
+  <script defer src="./solvable.js"></script>
+  <script defer src="./qr.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="title-group">
+        <strong id="appTitle" data-text="title">Klondike Solitaire</strong>
+        <span class="meta-line" dir="ltr">
+          <small id="version"></small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 5l6 6-6 6"/>
+            <path d="M4 19v-3a5 5 0 0 1 5-5h11"/>
+          </svg>
+        </button>
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="hud-bar" role="status" aria-live="off">
+      <div class="hud-stats">
+        <span class="stat"><span class="stat-label" data-text="score">Score</span> <b id="scoreVal">0</b></span>
+        <span class="stat"><span class="stat-label" data-text="moves">Moves</span> <b id="movesVal">0</b></span>
+        <span class="stat"><span class="stat-label" data-text="time">Time</span> <b id="timeVal">0:00</b></span>
+      </div>
+      <div class="hud-badges">
+        <button id="drawModeBtn" type="button" class="pill-btn" aria-label="Draw mode">Draw 1</button>
+        <span id="dealBadge" class="deal-badge" dir="ltr">#1</span>
+      </div>
+    </div>
+
+    <main id="board" class="board" aria-label="Klondike Solitaire table" dir="ltr">
+      <section class="top-row" aria-label="Stock, waste, and foundations">
+        <div id="stockSlot" class="slot stock-slot" role="button" tabindex="0" aria-label="Stock pile"></div>
+        <div id="wasteSlot" class="slot waste-slot" aria-label="Waste pile"></div>
+        <div class="spacer-slot" aria-hidden="true"></div>
+        <div id="found0" class="slot foundation-slot" data-foundation="0" aria-label="Foundation 1"></div>
+        <div id="found1" class="slot foundation-slot" data-foundation="1" aria-label="Foundation 2"></div>
+        <div id="found2" class="slot foundation-slot" data-foundation="2" aria-label="Foundation 3"></div>
+        <div id="found3" class="slot foundation-slot" data-foundation="3" aria-label="Foundation 4"></div>
+      </section>
+
+      <section class="tableau-row" aria-label="Tableau columns">
+        <div id="tab0" class="slot tableau-col" data-tableau="0"></div>
+        <div id="tab1" class="slot tableau-col" data-tableau="1"></div>
+        <div id="tab2" class="slot tableau-col" data-tableau="2"></div>
+        <div id="tab3" class="slot tableau-col" data-tableau="3"></div>
+        <div id="tab4" class="slot tableau-col" data-tableau="4"></div>
+        <div id="tab5" class="slot tableau-col" data-tableau="5"></div>
+        <div id="tab6" class="slot tableau-col" data-tableau="6"></div>
+      </section>
+    </main>
+
+    <nav class="control-bar" aria-label="Game controls">
+      <button id="undoBtn" type="button" class="ctrl-btn" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        <span data-text="undo">Undo</span>
+      </button>
+      <button id="redoBtn" type="button" class="ctrl-btn" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        <span data-text="forward">Forward</span>
+      </button>
+      <button id="hintBtn" type="button" class="ctrl-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+        <span data-text="hint">Hint</span>
+      </button>
+      <button id="newGameBtn" type="button" class="ctrl-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span data-text="newGame">New</span>
+      </button>
+      <button id="autoBtn" type="button" class="ctrl-btn ctrl-accent" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+        <span data-text="autoFinish">Finish</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Help & Settings Dialog -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="pref-section" aria-labelledby="settingsHeading">
+      <h3 id="settingsHeading" data-text="settings">Settings</h3>
+      <div class="pref-row">
+        <span data-text="drawMode">Draw mode</span>
+        <div class="seg-group">
+          <button id="optDraw1" type="button" class="seg-btn" data-draw="1" data-text="draw1">Draw 1</button>
+          <button id="optDraw3" type="button" class="seg-btn" data-draw="3" data-text="draw3">Draw 3</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <label for="solvableToggle" data-text="solvableLabel">Guaranteed solvable deals</label>
+        <input id="solvableToggle" type="checkbox" checked>
+      </div>
+      <div class="pref-row">
+        <span data-text="suitStyle">Suit colors</span>
+        <div class="seg-group">
+          <button id="optSuitClassic" type="button" class="seg-btn" data-suits="classic" data-text="classicSuits">2-Color</button>
+          <button id="optSuitFour" type="button" class="seg-btn" data-suits="four" data-text="fourSuits">4-Color</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <span data-text="tableTheme">Table felt</span>
+        <div class="seg-group seg-wrap">
+          <button id="themePine" type="button" class="seg-btn" data-theme-pick="pine" data-text="themePine">Pine</button>
+          <button id="themeLinen" type="button" class="seg-btn" data-theme-pick="linen" data-text="themeLinen">Linen</button>
+          <button id="themeNavy" type="button" class="seg-btn" data-theme-pick="navy" data-text="themeNavy">Navy</button>
+          <button id="themeNight" type="button" class="seg-btn" data-theme-pick="night" data-text="themeNight">Night</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <label for="soundToggle" data-text="soundLabel">Subtle card sounds</label>
+        <input id="soundToggle" type="checkbox">
+      </div>
+      <div class="pref-actions">
+        <button id="restartDealBtn" type="button" class="secondary-btn" data-text="replayDeal">Replay this deal</button>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-labelledby="statsHeading">
+      <h3 id="statsHeading" data-text="statsTitle">Statistics</h3>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="stats-actions">
+        <button id="exportStatsBtn" type="button" class="secondary-btn" data-text="exportStats">Export JSON</button>
+        <button id="importStatsBtn" type="button" class="secondary-btn" data-text="importStats">Import JSON</button>
+        <input id="importStatsFile" type="file" accept="application/json,.json" hidden>
+        <button id="resetStatsBtn" type="button" class="secondary-btn danger-btn" data-text="resetStats">Reset stats</button>
+      </div>
+    </section>
+
+    <section class="rules-section" aria-labelledby="rulesHeading">
+      <h3 id="rulesHeading" data-text="howToPlay">How to play</h3>
+      <p data-text="rulesText"></p>
+      <p class="shortcuts-line" dir="ltr">Z: Undo · Y: Forward · H: Hint · Space: Draw · A: Finish · Ctrl+S / ⌘S: HTML</p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="solitaire-klondike.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=solitaire-klondike&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- Share Dialog (R053) -->
+  <dialog id="shareDialog" aria-labelledby="shareHeading">
+    <form method="dialog" class="dialog-head">
+      <h2 id="shareHeading" data-text="shareTitle">Share deal</h2>
+      <button id="closeShare" aria-label="Close">×</button>
+    </form>
+    <p id="shareMeta" class="share-meta"></p>
+    <div id="shareQr" class="share-qr" aria-label="QR code"></div>
+    <input id="shareUrl" type="text" readonly dir="ltr" aria-label="Share URL">
+    <div class="dialog-actions">
+      <button id="copyShareUrl" type="button" class="primary-btn" data-text="copyLink">Copy link</button>
+      <button id="copyShareText" type="button" class="secondary-btn" data-text="copyResult">Copy summary</button>
+    </div>
+  </dialog>
+
+  <!-- Victory Dialog -->
+  <dialog id="winDialog" aria-labelledby="winHeading">
+    <form method="dialog" class="dialog-head">
+      <h2 id="winHeading" data-text="wonTitle">You won</h2>
+      <button id="closeWin" aria-label="Close">×</button>
+    </form>
+    <div id="winStats" class="win-stats"></div>
+    <div class="dialog-actions">
+      <button id="winNewGame" type="button" class="primary-btn" data-text="newGame">New</button>
+      <button id="winShare" type="button" class="secondary-btn" data-text="shareBtnLabel">Share</button>
+    </div>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
