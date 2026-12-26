@@ -68,3 +68,11 @@ node tools/preview.mjs
 ## 已知限制與下一步
 - 下一步：由常駐窗口「**GH 發布員**」單線排隊建倉 `solitaire-klondike`、推送 `main`、啟用 Pages、驗收正式站並投遞 `directory-queue`。
 - 轉正前待辦：通過 5 角色黑盒假人驗貨（Persona QA）後再移除 `Beta` 標記。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T15:22:45.096Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/solitaire-klondike（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/solitaire-klondike/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs solitaire-klondike --sync --queue` 投遞至 `webApps` 待合批收錄。
