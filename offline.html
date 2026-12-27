@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="pine" data-suits="classic">
+<html lang="en" data-theme="pine" data-suits="classic" data-shell="warm" data-theme-tone="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,6 +14,7 @@
   <style>
 /* Klondike Solitaire — serene Muji-inspired minimalist felt & pure SVG cards */
 :root {
+  color-scheme: light;
   --top-gap: 10px;
   --felt: #2e4d3f;
   --felt-deep: #243e32;
@@ -25,10 +26,16 @@
   --chrome-btn-hover: rgba(255, 253, 248, 0.24);
   --accent: #e5ecd9;
   --accent-ink: #20362b;
-  --surface: #fffef9;
-  --ink: #242b26;
-  --ink-soft: #5c655e;
-  --line: #dfddd3;
+  --bg: #f4f1e8;
+  --surface: #fbf9f4;
+  --surface-alt: #ede8dc;
+  --ink: #2c2a26;
+  --ink-soft: #5c554b;
+  --line: #d6cfc0;
+  --accent-ui: #38574a;
+  --accent-ui-ink: #fbf9f4;
+  --toast-bg: #2c2a26;
+  --toast-ink: #fbf9f4;
   --card-paper: #fffdf8;
   --card-edge: #d8d3c8;
   --card-back: #345747;
@@ -38,11 +45,72 @@
   --suit-diamond: #b8352e;
   --suit-club: #1e2420;
   --hint-glow: #f2cf66;
-  --danger: #a8322b;
+  --danger: #b83227;
   --radius: 12px;
   --tap-min: 44px;
   --col-gap: clamp(4px, 1vw, 12px);
   font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* R163 Poker green-felt calibrated eye-care shell themes */
+html[data-shell="parchment"] {
+  --bg: #ded8ca;
+  --surface: #e7e1d4;
+  --surface-alt: #cfc7b6;
+  --line: #b0a591;
+  --ink: #1a1814;
+  --ink-soft: #464036;
+  --accent-ui: #284a3b;
+  --accent-ui-ink: #f7f4ec;
+  --danger: #a8261c;
+}
+html[data-shell="moss"] {
+  --bg: #d1ddd5;
+  --surface: #dce6df;
+  --surface-alt: #bfcfc4;
+  --line: #96ad9e;
+  --ink: #141f18;
+  --ink-soft: #364a3e;
+  --accent-ui: #214836;
+  --accent-ui-ink: #f4faf6;
+  --danger: #a8261c;
+}
+html[data-shell="stone"] {
+  --bg: #d7dcd9;
+  --surface: #e2e6e4;
+  --surface-alt: #c5ccc8;
+  --line: #9ca6a0;
+  --ink: #161c19;
+  --ink-soft: #3f4944;
+  --accent-ui: #254a3c;
+  --accent-ui-ink: #f5f9f7;
+  --danger: #a8261c;
+}
+html[data-theme-tone="dark"] {
+  color-scheme: dark;
+  --accent-ui-ink: #102019;
+  --toast-bg: #edf4f0;
+  --toast-ink: #17211d;
+}
+html[data-shell="pineDark"] {
+  --bg: #17211d;
+  --surface: #202d28;
+  --surface-alt: #2b3c35;
+  --line: #425950;
+  --ink: #edf4f0;
+  --ink-soft: #b3c5bc;
+  --accent-ui: #83d4ad;
+  --danger: #ff8a80;
+}
+html[data-shell="walnut"] {
+  --bg: #1e1b18;
+  --surface: #282420;
+  --surface-alt: #37322c;
+  --line: #524b42;
+  --ink: #f3ede3;
+  --ink-soft: #c3b9a9;
+  --accent-ui: #85d1a9;
+  --danger: #ff8a80;
 }
 
 :root[data-theme="linen"] {
@@ -103,6 +171,7 @@
 }
 
 * { box-sizing: border-box; }
+@media screen { [hidden] { display: none !important; } }
 html, body {
   margin: 0;
   padding: 0;
@@ -212,10 +281,13 @@ button, select, #offline {
 }
 
 #language {
-  min-width: 6.2rem;
-  max-width: 8.6rem;
-  padding: 0 8px;
-  font-size: 0.85rem;
+  min-width: 7.4rem;
+  max-width: 12rem;
+  padding: 0 10px;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 
 #language option {
@@ -717,8 +789,77 @@ dialog p {
 .pref-row input[type="checkbox"] {
   width: 22px;
   height: 22px;
-  accent-color: #345747;
+  accent-color: var(--accent-ui);
   cursor: pointer;
+}
+.shell-theme-group {
+  margin-top: 8px;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.shell-theme-label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.shell-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.shell-swatch {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.shell-swatch::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--sw);
+  border: 2px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+.shell-swatch.active::before,
+.shell-swatch[aria-checked="true"]::before {
+  border-color: var(--sw-ring, var(--accent-ui));
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--sw-ring, var(--accent-ui));
+}
+.shell-swatch-custom {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.shell-swatch-custom input[type="color"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.shell-custom-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: conic-gradient(#e67e73, #e6be6c, #74c493, #6ca8d9, #a68ad4, #e67e73);
+}
+.shell-swatch-custom.active .shell-custom-dot {
+  border-color: var(--accent-ui);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-ui);
+}
+.shell-swatch-custom:focus-within .shell-custom-dot {
+  outline: 2px solid var(--accent-ui);
+  outline-offset: 2px;
 }
 
 .seg-group {
@@ -743,8 +884,8 @@ dialog p {
 }
 
 .seg-btn[aria-pressed="true"] {
-  background: #345747;
-  color: #fffef9;
+  background: var(--accent-ui);
+  color: var(--accent-ui-ink);
 }
 
 .pref-actions, .stats-actions, .dialog-actions {
@@ -768,8 +909,8 @@ dialog p {
 
 .primary-btn {
   flex: 1 1 auto;
-  background: #345747;
-  color: #fffef9;
+  background: var(--accent-ui);
+  color: var(--accent-ui-ink);
 }
 
 .secondary-btn {
@@ -789,7 +930,7 @@ dialog p {
 }
 
 .stat-card {
-  background: #f3f1e9;
+  background: var(--surface-alt);
   border-radius: 10px;
   padding: 8px 6px;
   text-align: center;
@@ -847,7 +988,7 @@ dialog p {
   padding-block: 12px;
   min-height: 46px;
   font-weight: 600;
-  color: #345747;
+  color: var(--accent-ui);
   cursor: pointer;
 }
 #versions[open] { padding-bottom: 10px; }
@@ -894,7 +1035,7 @@ dialog p {
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #f5f3ec;
+  background: var(--surface-alt);
   color: var(--ink);
   font-size: 0.85rem;
 }
@@ -915,30 +1056,29 @@ footer {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  color: #345747;
+  color: var(--accent-ui);
 }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 #toast {
+  display: none;
   position: fixed;
-  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 74px) 50%;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
   transform: translateX(-50%);
   margin: 0;
   padding: 10px 16px;
   border: 0;
   border-radius: 14px;
-  background: #1d241f;
-  color: #fffef9;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 0.88rem;
   line-height: 1.35;
   max-width: min(92vw, 24rem);
   text-align: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.16s ease;
 }
-#toast:popover-open, #toast.show { opacity: 1; }
+#toast:popover-open, #toast.show { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -967,7 +1107,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
             <path d="M4 19v-3a5 5 0 0 1 5-5h11"/>
           </svg>
         </button>
-        <select id="language" aria-label="Language"></select>
         <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
@@ -1040,6 +1179,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <section class="pref-section" aria-labelledby="settingsHeading">
       <h3 id="settingsHeading" data-text="settings">Settings</h3>
       <div class="pref-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <div class="pref-row">
         <span data-text="drawMode">Draw mode</span>
         <div class="seg-group">
           <button id="optDraw1" type="button" class="seg-btn" data-draw="1" data-text="draw1">Draw 1</button>
@@ -1070,6 +1213,21 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
         <label for="soundToggle" data-text="soundLabel">Subtle card sounds</label>
         <input id="soundToggle" type="checkbox">
       </div>
+      <div class="shell-theme-group">
+        <span class="shell-theme-label" data-text="shellTheme">Background &amp; panel eye-care tint</span>
+        <div class="shell-swatches" id="helpShellSwatches" role="radiogroup" aria-label="Background & panel eye-care tint">
+          <button type="button" class="shell-swatch active" data-swatch="warm" role="radio" aria-checked="true" aria-label="Warm Cream" title="Warm Cream" style="--sw:#f4f1e8;--sw-ring:#38574a"></button>
+          <button type="button" class="shell-swatch" data-swatch="parchment" role="radio" aria-checked="false" aria-label="Soft Parchment" title="Soft Parchment" style="--sw:#ded8ca;--sw-ring:#284a3b"></button>
+          <button type="button" class="shell-swatch" data-swatch="moss" role="radio" aria-checked="false" aria-label="Forest Mist" title="Forest Mist" style="--sw:#d1ddd5;--sw-ring:#214836"></button>
+          <button type="button" class="shell-swatch" data-swatch="stone" role="radio" aria-checked="false" aria-label="Stone Gray" title="Stone Gray" style="--sw:#d7dcd9;--sw-ring:#254a3c"></button>
+          <button type="button" class="shell-swatch" data-swatch="pineDark" role="radio" aria-checked="false" aria-label="Pine Ink" title="Pine Ink" style="--sw:#17211d;--sw-ring:#83d4ad"></button>
+          <button type="button" class="shell-swatch" data-swatch="walnut" role="radio" aria-checked="false" aria-label="Walnut Dark" title="Walnut Dark" style="--sw:#1e1b18;--sw-ring:#85d1a9"></button>
+          <label class="shell-swatch-custom" for="helpShellColor" title="Custom color">
+            <input id="helpShellColor" type="color" value="#e6dfd3" aria-label="Custom background color">
+            <span class="shell-custom-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
       <div class="pref-actions">
         <button id="restartDealBtn" type="button" class="secondary-btn" data-text="replayDeal">Replay this deal</button>
       </div>
@@ -1097,6 +1255,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=solitaire-klondike&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
@@ -1153,13 +1312,22 @@ SOFTWARE.</pre></details>
 
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
 
 const messages = {
   "en": {
+    "moreApps": "Explore other apps by TaiOne ↗",
+    "shellTheme": "Background & panel eye-care tint",
+    "shellWarm": "Warm Cream",
+    "shellParchment": "Soft Parchment",
+    "shellMoss": "Forest Mist",
+    "shellStone": "Stone Gray",
+    "shellPineDark": "Pine Ink",
+    "shellWalnut": "Walnut Dark",
+    "shellCustom": "Custom color",
     "name": "English",
     "title": "Klondike Solitaire",
     "pastTitle": "Version history",
@@ -1253,6 +1421,15 @@ const messages = {
     "shareSummary": "Klondike Solitaire #{num} ({mode}) — Score {score}, {moves} moves, {time}"
   },
   "zh-TW": {
+    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
+    "shellTheme": "背景與功能區護眼配色",
+    "shellWarm": "暖米白",
+    "shellParchment": "柔暖羊皮紙",
+    "shellMoss": "森霧淺綠",
+    "shellStone": "霧石淺灰",
+    "shellPineDark": "松林深墨",
+    "shellWalnut": "胡桃暗木",
+    "shellCustom": "自訂色票",
     "name": "繁體中文",
     "title": "經典接龍",
     "pastTitle": "歷史版本",
@@ -1346,6 +1523,15 @@ const messages = {
     "shareSummary": "經典接龍 #{num}（{mode}）— {score} 分、{moves} 步、{time}"
   },
   "zh-CN": {
+    "moreApps": "查看 TaiOne 的其他应用 ↗",
+    "shellTheme": "背景与功能区护眼配色",
+    "shellWarm": "暖米白",
+    "shellParchment": "柔暖羊皮纸",
+    "shellMoss": "森雾浅绿",
+    "shellStone": "雾石浅灰",
+    "shellPineDark": "松林深墨",
+    "shellWalnut": "胡桃暗木",
+    "shellCustom": "自定义色板",
     "name": "简体中文",
     "title": "经典纸牌接龙",
     "pastTitle": "历史版本",
@@ -1439,6 +1625,15 @@ const messages = {
     "shareSummary": "经典接龙 #{num}（{mode}）— {score} 分、{moves} 步、{time}"
   },
   "ja": {
+    "moreApps": "TaiOne の他のアプリを見る ↗",
+    "shellTheme": "背景・パネルの目に優しい配色",
+    "shellWarm": "ウォームクリーム",
+    "shellParchment": "ソフトパーチメント",
+    "shellMoss": "フォレストミスト",
+    "shellStone": "ストーングレー",
+    "shellPineDark": "パインインク",
+    "shellWalnut": "ウォールナット暗木",
+    "shellCustom": "カスタム色",
     "name": "日本語",
     "title": "クロンダイク・ソリティア",
     "pastTitle": "バージョン履歴",
@@ -1532,6 +1727,15 @@ const messages = {
     "shareSummary": "クロンダイク #{num}（{mode}）— {score}点・{moves}手・{time}"
   },
   "ko": {
+    "moreApps": "TaiOne의 다른 앱 보기 ↗",
+    "shellTheme": "배경 및 패널 눈 보호 색상",
+    "shellWarm": "웜 크림",
+    "shellParchment": "소프트 양피지",
+    "shellMoss": "포레스트 미스트",
+    "shellStone": "스톤 그레이",
+    "shellPineDark": "파인 잉크",
+    "shellWalnut": "월넛 다크",
+    "shellCustom": "사용자 지정 색상",
     "name": "한국어",
     "title": "클론다이크 솔리테어",
     "pastTitle": "버전 기록",
@@ -1625,6 +1829,15 @@ const messages = {
     "shareSummary": "클론다이크 #{num} ({mode}) — {score}점, {moves}회, {time}"
   },
   "es": {
+    "moreApps": "Ver otras apps de TaiOne ↗",
+    "shellTheme": "Tono suave para fondo y paneles",
+    "shellWarm": "Crema cálido",
+    "shellParchment": "Pergamino suave",
+    "shellMoss": "Niebla bosque",
+    "shellStone": "Gris piedra",
+    "shellPineDark": "Tinta pino",
+    "shellWalnut": "Nogal oscuro",
+    "shellCustom": "Color personalizado",
     "name": "Español",
     "title": "Solitario Klondike",
     "pastTitle": "Historial de versiones",
@@ -1718,6 +1931,15 @@ const messages = {
     "shareSummary": "Solitario Klondike #{num} ({mode}) — {score} pts, {moves} mov., {time}"
   },
   "pt": {
+    "moreApps": "Ver outros apps de TaiOne ↗",
+    "shellTheme": "Tom confortável de fundo e painéis",
+    "shellWarm": "Creme quente",
+    "shellParchment": "Pergaminho suave",
+    "shellMoss": "Névoa floresta",
+    "shellStone": "Cinza pedra",
+    "shellPineDark": "Tinta pinho",
+    "shellWalnut": "Nogueira escura",
+    "shellCustom": "Cor personalizada",
     "name": "Português",
     "title": "Paciência Klondike",
     "pastTitle": "Histórico de versões",
@@ -1811,6 +2033,15 @@ const messages = {
     "shareSummary": "Paciência Klondike #{num} ({mode}) — {score} pts, {moves} jog., {time}"
   },
   "fr": {
+    "moreApps": "Autres apps de TaiOne ↗",
+    "shellTheme": "Teinte reposante (fond et panneaux)",
+    "shellWarm": "Crème chaude",
+    "shellParchment": "Parchemin doux",
+    "shellMoss": "Brume forêt",
+    "shellStone": "Gris pierre",
+    "shellPineDark": "Encre pin",
+    "shellWalnut": "Noyer sombre",
+    "shellCustom": "Couleur personnalisée",
     "name": "Français",
     "title": "Solitaire Klondike",
     "pastTitle": "Historique des versions",
@@ -1904,6 +2135,15 @@ const messages = {
     "shareSummary": "Solitaire Klondike #{num} ({mode}) — {score} pts, {moves} coups, {time}"
   },
   "de": {
+    "moreApps": "Weitere Apps von TaiOne ↗",
+    "shellTheme": "Augenschonender Hintergrundton",
+    "shellWarm": "Warmes Creme",
+    "shellParchment": "Sanftes Pergament",
+    "shellMoss": "Waldnebel",
+    "shellStone": "Steingrau",
+    "shellPineDark": "Kieferntinte",
+    "shellWalnut": "Walnuss Dunkel",
+    "shellCustom": "Eigene Farbe",
     "name": "Deutsch",
     "title": "Klondike-Solitär",
     "pastTitle": "Versionsverlauf",
@@ -1997,6 +2237,15 @@ const messages = {
     "shareSummary": "Klondike-Solitär #{num} ({mode}) — {score} Pkt., {moves} Züge, {time}"
   },
   "it": {
+    "moreApps": "Altre app di TaiOne ↗",
+    "shellTheme": "Tinta riposante sfondo e pannelli",
+    "shellWarm": "Crema caldo",
+    "shellParchment": "Pergamena morbida",
+    "shellMoss": "Nebbia bosco",
+    "shellStone": "Grigio pietra",
+    "shellPineDark": "Inchiostro pino",
+    "shellWalnut": "Noce scuro",
+    "shellCustom": "Colore personalizzato",
     "name": "Italiano",
     "title": "Solitario Klondike",
     "pastTitle": "Cronologia versioni",
@@ -2090,6 +2339,15 @@ const messages = {
     "shareSummary": "Solitario Klondike #{num} ({mode}) — {score} pt, {moves} mosse, {time}"
   },
   "ru": {
+    "moreApps": "Другие приложения TaiOne ↗",
+    "shellTheme": "Комфортный оттенок фона и панелей",
+    "shellWarm": "Тёплый крем",
+    "shellParchment": "Мягкий пергамент",
+    "shellMoss": "Лесной туман",
+    "shellStone": "Каменный серый",
+    "shellPineDark": "Хвойная тьма",
+    "shellWalnut": "Тёмный орех",
+    "shellCustom": "Свой цвет",
     "name": "Русский",
     "title": "Косынка (пасьянс)",
     "pastTitle": "История версий",
@@ -2183,6 +2441,15 @@ const messages = {
     "shareSummary": "Косынка #{num} ({mode}) — {score} очк., {moves} ходов, {time}"
   },
   "tr": {
+    "moreApps": "TaiOne diğer uygulamaları ↗",
+    "shellTheme": "Göz yormayan arka plan ve panel tonu",
+    "shellWarm": "Sıcak Krem",
+    "shellParchment": "Yumuşak Parşömen",
+    "shellMoss": "Orman Sisi",
+    "shellStone": "Taş Grisi",
+    "shellPineDark": "Çam Mürekkebi",
+    "shellWalnut": "Koyu Ceviz",
+    "shellCustom": "Özel renk",
     "name": "Türkçe",
     "title": "Klondike Solitaire",
     "pastTitle": "Sürüm geçmişi",
@@ -2276,6 +2543,15 @@ const messages = {
     "shareSummary": "Klondike Solitaire #{num} ({mode}) — {score} puan, {moves} hamle, {time}"
   },
   "ar": {
+    "moreApps": "تطبيقات TaiOne الأخرى ↗",
+    "shellTheme": "لون مريح للعين للخلفية واللوحات",
+    "shellWarm": "كريمي دافئ",
+    "shellParchment": "رقّ ناعم",
+    "shellMoss": "ضباب الغابة",
+    "shellStone": "رمادي حجري",
+    "shellPineDark": "حبر الصنوبر",
+    "shellWalnut": "جوز داكن",
+    "shellCustom": "لون مخصص",
     "name": "العربية",
     "title": "سوليتير كلوندايك",
     "pastTitle": "سجل الإصدارات",
@@ -2369,6 +2645,15 @@ const messages = {
     "shareSummary": "سوليتير كلوندايك #{num} ({mode}) — {score} نقطة، {moves} حركة، {time}"
   },
   "hi": {
+    "moreApps": "TaiOne के अन्य ऐप देखें ↗",
+    "shellTheme": "आँखों के लिए आरामदेह पृष्ठभूमि रंग",
+    "shellWarm": "वॉर्म क्रीम",
+    "shellParchment": "सॉफ़्ट पार्चमेंट",
+    "shellMoss": "फ़ॉरेस्ट मिस्ट",
+    "shellStone": "स्टोन ग्रे",
+    "shellPineDark": "पाइन इंक",
+    "shellWalnut": "डार्क वॉलनट",
+    "shellCustom": "कस्टम रंग",
     "name": "हिन्दी",
     "title": "क्लोंडाइक सॉलिटेयर",
     "pastTitle": "संस्करण इतिहास",
@@ -2462,6 +2747,15 @@ const messages = {
     "shareSummary": "क्लोंडाइक सॉलिटेयर #{num} ({mode}) — {score} अंक, {moves} चालें, {time}"
   },
   "bn": {
+    "moreApps": "TaiOne এর অন্যান্য অ্যাপ দেখুন ↗",
+    "shellTheme": "চোখ-আরামদায়ক পটভূমি ও প্যানেল রং",
+    "shellWarm": "ওয়ার্ম ক্রিম",
+    "shellParchment": "সফট পার্চমেন্ট",
+    "shellMoss": "ফরেস্ট মিস্ট",
+    "shellStone": "স্টোন গ্রে",
+    "shellPineDark": "পাইন ইঙ্ক",
+    "shellWalnut": "ডার্ক ওয়ালনাট",
+    "shellCustom": "কাস্টম রং",
     "name": "বাংলা",
     "title": "ক্লনডাইক সলিটেয়ার",
     "pastTitle": "সংস্করণের ইতিহাস",
@@ -2555,6 +2849,15 @@ const messages = {
     "shareSummary": "ক্লনডাইক #{num} ({mode}) — {score} স্কোর, {moves} চাল, {time}"
   },
   "id": {
+    "moreApps": "Aplikasi TaiOne lainnya ↗",
+    "shellTheme": "Warna latar & panel ramah mata",
+    "shellWarm": "Krem Hangat",
+    "shellParchment": "Perkamen Lembut",
+    "shellMoss": "Kabut Hutan",
+    "shellStone": "Abu Batu",
+    "shellPineDark": "Tinta Pinus",
+    "shellWalnut": "Kenari Gelap",
+    "shellCustom": "Warna kustom",
     "name": "Bahasa Indonesia",
     "title": "Solitaire Klondike",
     "pastTitle": "Riwayat versi",
@@ -2648,6 +2951,15 @@ const messages = {
     "shareSummary": "Solitaire Klondike #{num} ({mode}) — {score} poin, {moves} langkah, {time}"
   },
   "vi": {
+    "moreApps": "Xem ứng dụng khác của TaiOne ↗",
+    "shellTheme": "Tông màu dịu mắt nền & bảng điều khiển",
+    "shellWarm": "Kem ấm",
+    "shellParchment": "Giấy da dịu",
+    "shellMoss": "Sương rừng",
+    "shellStone": "Xám đá",
+    "shellPineDark": "Mực thông",
+    "shellWalnut": "Óc chó tối",
+    "shellCustom": "Màu tùy chỉnh",
     "name": "Tiếng Việt",
     "title": "Xếp bài Klondike",
     "pastTitle": "Lịch sử phiên bản",
@@ -2741,6 +3053,15 @@ const messages = {
     "shareSummary": "Klondike #{num} ({mode}) — {score} điểm, {moves} nước, {time}"
   },
   "th": {
+    "moreApps": "ดูแอปอื่นของ TaiOne ↗",
+    "shellTheme": "โทนสีพื้นหลังและแผงถนอมสายตา",
+    "shellWarm": "ครีมอุ่น",
+    "shellParchment": "กระดาษไขนุ่ม",
+    "shellMoss": "หมอกป่า",
+    "shellStone": "เทาหิน",
+    "shellPineDark": "หมึกสน",
+    "shellWalnut": "วอลนัตเข้ม",
+    "shellCustom": "สีกำหนดเอง",
     "name": "ไทย",
     "title": "โซลิแทร์คลอนไดก์",
     "pastTitle": "ประวัติเวอร์ชัน",
@@ -4615,6 +4936,8 @@ const DEFAULT_PREFS = {
   guaranteed: true,
   suits: 'classic',
   theme: 'pine',
+  shellTheme: 'warm',
+  shellCustomColor: '#e6dfd3',
   sound: false
 };
 
@@ -4675,6 +4998,8 @@ function loadPrefs() {
     guaranteed: typeof saved.guaranteed === 'boolean' ? saved.guaranteed : true,
     suits: saved.suits === 'four' ? 'four' : 'classic',
     theme: ['pine', 'linen', 'navy', 'night'].includes(saved.theme) ? saved.theme : 'pine',
+    shellTheme: ['warm', 'parchment', 'moss', 'stone', 'pineDark', 'walnut', 'custom'].includes(saved.shellTheme) ? saved.shellTheme : 'warm',
+    shellCustomColor: typeof saved.shellCustomColor === 'string' ? saved.shellCustomColor : '#e6dfd3',
     sound: Boolean(saved.sound)
   };
 }
@@ -4706,7 +5031,7 @@ function saveGame() {
 
 function t(key, vars) {
   const dict = messages[currentLang] || messages.en;
-  let str = dict[key] ?? messages.en[key] ?? key;
+  let str = dict[key] ?? messages.en[key] ?? '';
   if (vars) {
     for (const [k, v] of Object.entries(vars)) str = str.replaceAll('{' + k + '}', String(v));
   }
@@ -4778,6 +5103,81 @@ function formatTime(sec) {
   return m + ':' + String(r).padStart(2, '0');
 }
 
+const SHELL_PRESETS = {
+  warm: { tone: 'light' },
+  parchment: { tone: 'light' },
+  moss: { tone: 'light' },
+  stone: { tone: 'light' },
+  pineDark: { tone: 'dark' },
+  walnut: { tone: 'dark' }
+};
+const SHELL_CUSTOM_VARS = ['--bg', '--surface', '--surface-alt', '--line', '--ink', '--ink-soft', '--accent-ui', '--accent-ui-ink', '--danger'];
+function parseHexColor(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+  if (!m) return null;
+  const v = parseInt(m[1], 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+function rgbToHex(rgb) {
+  return '#' + rgb.map(n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
+}
+function mixRgb(a, b, r) {
+  return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r, a[2] + (b[2] - a[2]) * r];
+}
+function relLum(rgb) {
+  const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+function contrastRatio(a, b) {
+  const l1 = relLum(a), l2 = relLum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+function applyShellTheme() {
+  const root = document.documentElement;
+  const theme = prefs.shellTheme || 'warm';
+  const customHex = parseHexColor(prefs.shellCustomColor) ? prefs.shellCustomColor : '#e6dfd3';
+  for (const v of SHELL_CUSTOM_VARS) root.style.removeProperty(v);
+  if (theme === 'custom') {
+    const bg = parseHexColor(customHex);
+    const isDark = relLum(bg) < 0.25;
+    const white = [255, 255, 255], black = [0, 0, 0];
+    const surface = isDark ? mixRgb(bg, white, 0.065) : mixRgb(bg, white, relLum(bg) > 0.78 ? 0.55 : 0.28);
+    const surfaceAlt = isDark ? mixRgb(bg, white, 0.13) : mixRgb(bg, black, 0.075);
+    const line = isDark ? mixRgb(bg, white, 0.26) : mixRgb(bg, black, 0.18);
+    let ink = isDark ? [237, 244, 240] : [22, 24, 21];
+    if (contrastRatio(ink, bg) < 7 || contrastRatio(ink, surface) < 7) {
+      ink = contrastRatio(white, bg) >= contrastRatio(black, bg) ? white : black;
+    }
+    const tone = relLum(ink) > 0.5 ? 'dark' : 'light';
+    let muted = mixRgb(ink, surface, 0.28);
+    if (contrastRatio(muted, surface) < 4.8) muted = mixRgb(ink, surface, 0.16);
+    root.dataset.shell = 'custom';
+    root.dataset.themeTone = tone;
+    root.style.setProperty('--bg', rgbToHex(bg));
+    root.style.setProperty('--surface', rgbToHex(surface));
+    root.style.setProperty('--surface-alt', rgbToHex(surfaceAlt));
+    root.style.setProperty('--line', rgbToHex(line));
+    root.style.setProperty('--ink', rgbToHex(ink));
+    root.style.setProperty('--ink-soft', rgbToHex(muted));
+    root.style.setProperty('--accent-ui', tone === 'dark' ? '#83d4ad' : '#284a3b');
+    root.style.setProperty('--accent-ui-ink', tone === 'dark' ? '#102019' : '#f7f4ec');
+    root.style.setProperty('--danger', tone === 'dark' ? '#ff8a80' : '#a8261c');
+  } else {
+    const preset = SHELL_PRESETS[theme] || SHELL_PRESETS.warm;
+    root.dataset.shell = SHELL_PRESETS[theme] ? theme : 'warm';
+    root.dataset.themeTone = preset.tone;
+  }
+  document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+    const on = btn.dataset.swatch === (SHELL_PRESETS[theme] ? theme : (theme === 'custom' ? '' : 'warm'));
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', String(on));
+  });
+  const customInp = el('helpShellColor');
+  if (customInp) customInp.value = customHex;
+  const customWrap = customInp?.closest('.shell-swatch-custom');
+  if (customWrap) customWrap.classList.toggle('active', theme === 'custom');
+}
+
 function applyAppearance() {
   document.documentElement.dataset.theme = prefs.theme;
   document.documentElement.dataset.suits = prefs.suits;
@@ -4795,6 +5195,7 @@ function applyAppearance() {
     el('theme' + name[0].toUpperCase() + name.slice(1)).setAttribute('aria-pressed', String(prefs.theme === name));
   }
   el('soundToggle').checked = prefs.sound;
+  applyShellTheme();
 }
 
 function initLanguage() {
@@ -4818,6 +5219,20 @@ function translate() {
   el('closeShare').setAttribute('aria-label', dict.close);
   el('closeWin').setAttribute('aria-label', dict.close);
   el('shareBtn').setAttribute('aria-label', dict.shareBtnLabel);
+  const swatchKeys = {
+    warm: 'shellWarm', parchment: 'shellParchment', moss: 'shellMoss',
+    stone: 'shellStone', pineDark: 'shellPineDark', walnut: 'shellWalnut'
+  };
+  document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+    const label = t(swatchKeys[btn.dataset.swatch] || 'shellWarm');
+    if (label) { btn.setAttribute('aria-label', label); btn.title = label; }
+  });
+  const shellGrp = el('helpShellSwatches');
+  if (shellGrp) shellGrp.setAttribute('aria-label', t('shellTheme'));
+  const customInp = el('helpShellColor');
+  if (customInp) customInp.setAttribute('aria-label', t('shellCustom'));
+  const customWrap = customInp?.closest('.shell-swatch-custom');
+  if (customWrap) customWrap.title = t('shellCustom');
   for (const node of document.querySelectorAll('[data-text]')) {
     const k = node.dataset.text;
     if (dict[k]) node.textContent = dict[k];
@@ -5541,6 +5956,22 @@ function bindControls() {
     };
   }
   el('soundToggle').onchange = e => { prefs.sound = e.target.checked; savePrefs(); };
+  document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+    btn.onclick = () => {
+      prefs.shellTheme = btn.dataset.swatch || 'warm';
+      savePrefs();
+      applyShellTheme();
+    };
+  });
+  const helpShellColor = el('helpShellColor');
+  if (helpShellColor) {
+    helpShellColor.oninput = e => {
+      prefs.shellCustomColor = e.target.value;
+      prefs.shellTheme = 'custom';
+      savePrefs();
+      applyShellTheme();
+    };
+  }
   el('restartDealBtn').onclick = () => { helpDialog.close(); startNewGame({ replay: true }); };
 
   el('exportStatsBtn').onclick = () => exportStatsJSON();

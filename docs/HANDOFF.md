@@ -76,3 +76,9 @@ node tools/preview.mjs
 - **正式網址**：https://peterkuo.github.io/solitaire-klondike/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs solitaire-klondike --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## Wave 2 規範對齊紀錄（2026-12-27，`v002`）
+- **純單人益智專案例外**：無多人連線／AI 對手／側欄，未強塞連線大廳與側欄拖拉分隔線。
+- **`R163` 綠絨桌校準護眼主題**：於「？」設定新增 6 組校準色票＋自訂 `<input type="color">`（獨立於既有牌桌布／四色花色，深色模式下彈窗與按鈕 token 化、牌面紙白維持高對比）。
+- **共通規範修復**：`@media screen { [hidden] { display: none !important; } }`（R105）、`#language` 移入 `#helpDialog`（R100）、`#moreApps` 置於 `<!-- web:install -->` 外＋精確白名單（R110/R174，`verify.mjs` 與 `history.mjs` 同步精確比對）、`t()` 去除原始 key fallback（R095）、`#toast` 預設隱藏（R154），升版 `v002` 並重建 `offline.html`。
+- **驗收全過**：`verify.mjs`（19/19）、`stability-lint`（0 error / 0 warn）、`stability-smoke`（8/8）。

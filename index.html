@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="pine" data-suits="classic">
+<html lang="en" data-theme="pine" data-suits="classic" data-shell="warm" data-theme-tone="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,7 +44,6 @@
             <path d="M4 19v-3a5 5 0 0 1 5-5h11"/>
           </svg>
         </button>
-        <select id="language" aria-label="Language"></select>
         <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
@@ -117,6 +116,10 @@
     <section class="pref-section" aria-labelledby="settingsHeading">
       <h3 id="settingsHeading" data-text="settings">Settings</h3>
       <div class="pref-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <div class="pref-row">
         <span data-text="drawMode">Draw mode</span>
         <div class="seg-group">
           <button id="optDraw1" type="button" class="seg-btn" data-draw="1" data-text="draw1">Draw 1</button>
@@ -146,6 +149,21 @@
       <div class="pref-row">
         <label for="soundToggle" data-text="soundLabel">Subtle card sounds</label>
         <input id="soundToggle" type="checkbox">
+      </div>
+      <div class="shell-theme-group">
+        <span class="shell-theme-label" data-text="shellTheme">Background &amp; panel eye-care tint</span>
+        <div class="shell-swatches" id="helpShellSwatches" role="radiogroup" aria-label="Background & panel eye-care tint">
+          <button type="button" class="shell-swatch active" data-swatch="warm" role="radio" aria-checked="true" aria-label="Warm Cream" title="Warm Cream" style="--sw:#f4f1e8;--sw-ring:#38574a"></button>
+          <button type="button" class="shell-swatch" data-swatch="parchment" role="radio" aria-checked="false" aria-label="Soft Parchment" title="Soft Parchment" style="--sw:#ded8ca;--sw-ring:#284a3b"></button>
+          <button type="button" class="shell-swatch" data-swatch="moss" role="radio" aria-checked="false" aria-label="Forest Mist" title="Forest Mist" style="--sw:#d1ddd5;--sw-ring:#214836"></button>
+          <button type="button" class="shell-swatch" data-swatch="stone" role="radio" aria-checked="false" aria-label="Stone Gray" title="Stone Gray" style="--sw:#d7dcd9;--sw-ring:#254a3c"></button>
+          <button type="button" class="shell-swatch" data-swatch="pineDark" role="radio" aria-checked="false" aria-label="Pine Ink" title="Pine Ink" style="--sw:#17211d;--sw-ring:#83d4ad"></button>
+          <button type="button" class="shell-swatch" data-swatch="walnut" role="radio" aria-checked="false" aria-label="Walnut Dark" title="Walnut Dark" style="--sw:#1e1b18;--sw-ring:#85d1a9"></button>
+          <label class="shell-swatch-custom" for="helpShellColor" title="Custom color">
+            <input id="helpShellColor" type="color" value="#e6dfd3" aria-label="Custom background color">
+            <span class="shell-custom-dot" aria-hidden="true"></span>
+          </label>
+        </div>
       </div>
       <div class="pref-actions">
         <button id="restartDealBtn" type="button" class="secondary-btn" data-text="replayDeal">Replay this deal</button>
@@ -194,6 +212,7 @@
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=solitaire-klondike&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
