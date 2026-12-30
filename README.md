@@ -1,4 +1,4 @@
-# Klondike Solitaire
+# Klondike Solitaire · 300 Deals
 
 **Live URL (pending GitHub Pages deployment):** https://peterkuo.github.io/solitaire-klondike/
 
